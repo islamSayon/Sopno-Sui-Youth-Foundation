@@ -74,4 +74,5 @@ js=js.replace(linkBlock,'');
 new Script(js);
 const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SSYF Website Preview</title><style>${css}</style></head><body><a class="skip" href="#main">Skip to content</a><div id="app"></div><script type="module">${js.replaceAll('</script','<\\/script')}</script></body></html>`;
 writeFileSync('SSYF-Website-Preview.html',html);
-console.log('Created SSYF-Website-Preview.html');
+writeFileSync('docs/index.html',html);
+console.log('Created SSYF-Website-Preview.html and docs/index.html');
