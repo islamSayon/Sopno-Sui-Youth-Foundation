@@ -1,0 +1,1 @@
+ALTER TABLE entries ADD COLUMN publish_at TEXT NOT NULL DEFAULT '';

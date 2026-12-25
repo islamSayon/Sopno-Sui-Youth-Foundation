@@ -1,0 +1,26 @@
+name: SSYF checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check JavaScript
+        run: |
+          node --check server.mjs
+          node --check db.mjs
+          node --check seed.mjs
+          node --check public/app.js
+      - name: Run functional tests
+        run: node --test
+      - name: Build portable preview
+        run: node build-preview.mjs
